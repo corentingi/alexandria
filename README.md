@@ -125,6 +125,20 @@ Decisions and their costs are in [docs/adrs/](docs/adrs/README.md), notably
 [ADR-0007](docs/adrs/0007-ssrf-guard-at-ingest-and-every-hop.md) and
 [ADR-0010](docs/adrs/0010-ui-security-model.md).
 
+## Responsible use
+
+Alexandria keeps a personal record of what you read and watch. You decide what it saves,
+and you are responsible for keeping only what you have the right to keep.
+
+- Copyright still applies to saved copies. Private-copy rules differ between countries and
+  may require a lawful source.
+- Sites set their own terms of use, and some forbid downloading. For videos, Alexandria
+  saves the transcript by default; it keeps the audio or video file only when you ask.
+- Videos are fetched with [yt-dlp](https://github.com/yt-dlp/yt-dlp), with no account or
+  cookies, so private, members-only and age-restricted videos are not fetched.
+- Saved copies are for your own use. Do not use Alexandria to redistribute other people's
+  work.
+
 ## Licence
 
 [GNU Affero General Public License v3.0](LICENSE) or later. You may use, change and share
