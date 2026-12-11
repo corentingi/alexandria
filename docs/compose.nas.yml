@@ -6,7 +6,8 @@
 #   3. Read the first admin token: docker compose logs | grep -A2 "shown once"
 services:
   alexandria:
-    image: ghcr.io/corentingi/alexandria:latest   # or pin a version, e.g. :0.2.0
+    # :latest gets yt-dlp updates weekly (YouTube); a version such as :0.2.1 never changes.
+    image: ghcr.io/corentingi/alexandria:latest
     container_name: alexandria
     ports: ["8080:8080"]
     # Local disks only (no NFS/SMB mount): SQLite needs working file locks.

@@ -44,7 +44,10 @@ device) under **Settings → Tokens**.
 docker compose pull && docker compose up -d
 ```
 
-`:latest` follows the main branch; pin a version (`:0.2.0`) to update only when you choose.
+`:latest` follows the main branch; pin a version (`:0.2.1`) to update only when you choose.
+If you save YouTube videos, prefer `:latest` and pull it every week or two: yt-dlp is
+updated weekly there (ADR-0024), and an old one gets "confirm you're not a bot". In
+Container Manager: **Image → alexandria → Update** (or **Project → Action → Build**).
 The sidebar's footer shows the version running and its build date.
 Data stays in the folder. If release notes ask for it, rebuild the search index under
 **Settings → Index** (it is rebuilt from the files).

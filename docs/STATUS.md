@@ -57,8 +57,9 @@
 - Sites behind logins or bot checks (Reddit, LinkedIn…) cannot be fetched; the workaround
   is attaching a PDF of the page (ADR-0017).
 - Videos: no speech-to-text, so a video without captions keeps only its description. No
-  cookies, so members-only and age-restricted videos fail. yt-dlp is pinned and needs
-  updating as sites change (not automated yet). Playlists are refused, not imported.
+  cookies, so members-only and age-restricted videos fail, and an address YouTube flags
+  gets "confirm you're not a bot" until the flag lifts. yt-dlp is updated weekly on
+  `:latest` (ADR-0024); a version tag keeps its yt-dlp. Playlists are refused, not imported.
   YouTube sometimes refuses a stream link (HTTP 403) during a burst; the job retries a
   minute later. A long video download holds one of the two worker slots.
 - The CLI has no date filters or paging on `list`/`search`, and `refetch` has no `--now`.

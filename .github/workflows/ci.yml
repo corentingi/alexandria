@@ -1,4 +1,5 @@
 # Checks every push and pull request; publishes the image from main and version tags.
+# update-yt-dlp.yml also starts it on main (workflow_dispatch) after updating yt-dlp.
 #   ghcr.io/<owner>/alexandria:latest   newest main
 #   ghcr.io/<owner>/alexandria:1.2.3    a v1.2.3 tag (also :1.2 and :1)
 #   ghcr.io/<owner>/alexandria:sha-…    any published commit
@@ -9,6 +10,7 @@ on:
     branches: [main]
     tags: ["v*"]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read

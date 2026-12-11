@@ -55,7 +55,7 @@ the separate video and audio streams above 360p.
 
 - The image grows by Deno and ffmpeg (a few hundred MB).
 - yt-dlp follows sites that change often; a pinned version stops working on YouTube
-  within weeks or months. How to keep it current is still to decide.
+  within weeks or months. It is updated every week (ADR-0024).
 - A transcript is only as good as the captions: a video without them is kept with its
   description only (speech-to-text is not done).
 - Saving videos uses disk quickly: about 0.5–1 GB per hour at 720p.

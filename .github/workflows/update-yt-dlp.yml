@@ -1,0 +1,56 @@
+# Every Monday, update yt-dlp: YouTube changes often, and an old yt-dlp gets blocked
+# ("confirm you're not a bot", HTTP 403). If the checks pass with the new version, the
+# update is committed to main and the image rebuilt, so :latest follows yt-dlp within a
+# week (ADR-0024). Run it by hand from the Actions tab after a breaking YouTube change.
+name: update-yt-dlp
+
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write  # commit the updated lock file
+  actions: write   # start the image build (a push by this token starts no workflow)
+
+concurrency:
+  group: update-yt-dlp
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+      - name: Update yt-dlp
+        id: update
+        run: |
+          pip install "poetry==2.1.4"
+          poetry update yt-dlp yt-dlp-ejs
+          if git diff --quiet poetry.lock; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "version=$(poetry show yt-dlp | awk '$1 == "version" {print $3}')" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Check
+        if: steps.update.outputs.changed == 'true'
+        run: |
+          poetry install
+          poetry run ruff format --check src tests
+          poetry run ruff check src tests
+          poetry run mypy
+          poetry run pytest -q
+      - name: Commit and build the image
+        if: steps.update.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.update.outputs.version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "build(deps): update yt-dlp to $VERSION"
+          git push
+          gh workflow run ci.yml --ref main

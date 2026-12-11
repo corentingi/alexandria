@@ -29,3 +29,4 @@ mark the old one superseded.
 | [0021](0021-video-and-audio-with-yt-dlp.md) | Video and audio pages are fetched with yt-dlp | Accepted |
 | [0022](0022-guarded-proxy-for-child-processes.md) | Child processes reach the network through a guarded proxy (extends 0019) | Accepted |
 | [0023](0023-command-line-next-to-the-server.md) | The command line works next to the running server | Accepted |
+| [0024](0024-keep-yt-dlp-current.md) | yt-dlp is updated every week, and :latest follows it | Accepted |
